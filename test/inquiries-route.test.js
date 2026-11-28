@@ -28,13 +28,11 @@ test('inquiry endpoint returns a setup error instead of claiming an email was se
       method: 'POST',
       headers: { Origin: origin, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        type: 'contact',
-        fullName: 'Amina Otieno',
+        type: 'quick-enquiry',
         email: 'amina@example.com',
-        organization: 'Example NGO',
-        service: 'NGO and Project Financial Management',
-        message: 'We need help with our reports.',
-        consent: true,
+        service: 'VAT returns and refunds',
+        message: 'Hello, I would like help with: VAT returns and refunds. Please contact me.',
+        website: '',
       }),
     })
 
@@ -81,13 +79,11 @@ test('inquiry endpoint confirms success only after Resend accepts the message', 
       method: 'POST',
       headers: { Origin: origin, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        type: 'contact',
-        fullName: 'Amina Otieno',
+        type: 'quick-enquiry',
         email: 'amina@example.com',
-        organization: 'Example NGO',
-        service: 'NGO and Project Financial Management',
-        message: 'We need help with our reports.',
-        consent: true,
+        service: 'VAT returns and refunds',
+        message: 'Hello, I would like help with: VAT returns and refunds. Please contact me.',
+        website: '',
       }),
     })
 
@@ -99,6 +95,7 @@ test('inquiry endpoint confirms success only after Resend accepts the message', 
     assert.ok(ackEmail, 'Client confirmation email was sent')
     assert.equal(inquiryEmail.to[0], 'info@nexustrioconsultancy.co.ke')
     assert.equal(inquiryEmail.reply_to, 'amina@example.com')
+    assert.match(inquiryEmail.subject, /VAT returns and refunds/)
     assert.match(inquiryEmail.html, /Reply by email/)
     assert.doesNotMatch(inquiryEmail.html, /WhatsApp Nexus Trio|Call Nexus Trio/)
     assert.match(ackEmail.html, /Enquiry Received/)

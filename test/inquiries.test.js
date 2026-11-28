@@ -51,6 +51,24 @@ test('contact enquiries allow an optional phone and require an organization and 
   }).error)
 })
 
+test('quick enquiries need only a valid email and service, and reject a filled honeypot', () => {
+  const enquiry = {
+    type: 'quick-enquiry',
+    email: 'client@example.com',
+    service: 'VAT returns and refunds',
+    message: 'Hello, I would like help with: VAT returns and refunds. Please contact me.',
+    website: '',
+  }
+  const result = validateInquiry(enquiry)
+
+  assert.equal(result.data.name, '')
+  assert.equal(result.data.email, 'client@example.com')
+  assert.equal(result.data.service, 'VAT returns and refunds')
+  assert.ok(validateInquiry({ ...enquiry, email: 'not-an-email' }).error)
+  assert.ok(validateInquiry({ ...enquiry, name: 'x'.repeat(101) }).error)
+  assert.ok(validateInquiry({ ...enquiry, website: 'spam' }).error)
+})
+
 test('inquiry validation rejects missing consent, malformed email, and oversized text', () => {
   assert.ok(validateInquiry({ ...validInquiry, consent: false }).error)
   assert.ok(validateInquiry({ ...validInquiry, email: 'not-an-email' }).error)

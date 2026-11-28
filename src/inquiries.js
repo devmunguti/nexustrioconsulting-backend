@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename)
 const ASSETS_DIR = path.resolve(__dirname, '../assets')
 
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
-const INQUIRY_TYPES = new Set(['homepage', 'contact', 'services', 'consultation'])
+const INQUIRY_TYPES = new Set(['homepage', 'contact', 'services', 'consultation', 'quick-enquiry'])
 
 function loadAssetBase64(filename) {
   try {
@@ -43,7 +43,8 @@ export function validateInquiry(body) {
   }
 
   const type = cleanText(body.type, 30, true)
-  const name = cleanText(body.name || body.fullName, 100, true)
+  const isQuickEnquiry = type === 'quick-enquiry'
+  const name = cleanText(body.name || body.fullName, 100, !isQuickEnquiry)
   const email = cleanText(body.email, 254, true)
   const phone = cleanText(body.phone, 40)
   const organization = cleanText(body.organization || body.company, 160)
@@ -52,13 +53,15 @@ export function validateInquiry(body) {
   const turnover = cleanText(body.turnover, 120)
   const preferredDate = cleanText(body.preferredDate, 120)
   const preferredTime = cleanText(body.preferredTime, 120)
+  const honeypot = cleanText(body.website, 120)
   const requiresOrganization = type === 'contact' || type === 'consultation'
-  const requiresPhone = type !== 'contact'
+  const requiresPhone = type !== 'contact' && !isQuickEnquiry
   const requiresMessage = type === 'contact'
 
   if (
     !INQUIRY_TYPES.has(type)
-    || !name
+    || name === null
+    || (!isQuickEnquiry && !name)
     || !email
     || !EMAIL_PATTERN.test(email)
     || phone === null
@@ -71,9 +74,14 @@ export function validateInquiry(body) {
     || (requiresOrganization && !organization)
     || !service
     || (requiresMessage && !message)
-    || body.consent !== true
+    || (!isQuickEnquiry && body.consent !== true)
+    || (isQuickEnquiry && (honeypot === null || honeypot !== ''))
   ) {
-    return { error: 'Please provide your contact details, service interest, and consent to be contacted.' }
+    return {
+      error: isQuickEnquiry
+        ? 'Please provide a valid email address and service interest.'
+        : 'Please provide your contact details, service interest, and consent to be contacted.',
+    }
   }
 
   return {
@@ -131,7 +139,7 @@ function getAttachments() {
  * 1. Team Notification Email (sent to Nexus Trio Consulting)
  */
 export function createInquiryEmail(inquiry, config) {
-  const subject = `Website enquiry: ${inquiry.service} - ${inquiry.name}`.replace(/[\r\n]/g, ' ')
+  const subject = `Website enquiry: ${inquiry.service}${inquiry.name ? ` - ${inquiry.name}` : ''}`.replace(/[\r\n]/g, ' ')
   const replyHref = `mailto:${inquiry.email}`
   const rawPhone = inquiry.phone || ''
   const whatsappNumber = rawPhone.replace(/\D/g, '')
