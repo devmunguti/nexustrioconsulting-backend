@@ -84,6 +84,7 @@ test('notification escapes visitor text and only includes phone actions when con
   const email = createInquiryEmail(inquiry, config)
 
   assert.equal(email.to[0], config.inquiryToEmail)
+  assert.equal(email.cc, undefined)
   assert.equal(email.reply_to, inquiry.email)
   assert.match(email.html, /&lt;script&gt;/)
   assert.match(email.html, /&lt;img src=x onerror=alert\(1\)&gt;/)
@@ -122,6 +123,27 @@ test('Resend request uses the configured recipient and reports provider failures
     })),
     /Resend returned 401: Invalid API key/,
   )
+})
+
+test('consultation bookings copy both team members while preserving the main inbox recipient', async () => {
+  const consultation = {
+    ...validInquiry,
+    type: 'quick-enquiry',
+    name: '',
+    service: 'Consultation',
+  }
+  let emailPayload
+
+  await sendInquiryEmail(consultation, config, async (_url, options) => {
+    emailPayload = JSON.parse(options.body)
+    return { ok: true, json: async () => ({ id: 'consultation_email_id' }) }
+  })
+
+  assert.deepEqual(emailPayload.to, [config.inquiryToEmail])
+  assert.deepEqual(emailPayload.cc, [
+    'muasanicholas@nexustrioconsulting.co.ke',
+    'jacobkioko@nexustrioconsulting.co.ke',
+  ])
 })
 
 test('acknowledgment email sends to the visitor and includes reference service', () => {

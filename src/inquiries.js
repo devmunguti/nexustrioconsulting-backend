@@ -8,6 +8,10 @@ const ASSETS_DIR = path.resolve(__dirname, '../assets')
 
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
 const INQUIRY_TYPES = new Set(['homepage', 'contact', 'services', 'consultation', 'quick-enquiry'])
+const CONSULTATION_NOTIFICATION_RECIPIENTS = [
+  'muasanicholas@nexustrioconsulting.co.ke',
+  'jacobkioko@nexustrioconsulting.co.ke',
+]
 
 function loadAssetBase64(filename) {
   try {
@@ -140,6 +144,8 @@ function getAttachments() {
  */
 export function createInquiryEmail(inquiry, config) {
   const subject = `Website enquiry: ${inquiry.service}${inquiry.name ? ` - ${inquiry.name}` : ''}`.replace(/[\r\n]/g, ' ')
+  const isConsultation = inquiry.type === 'consultation'
+    || inquiry.service?.trim().toLowerCase() === 'consultation'
   const replyHref = `mailto:${inquiry.email}`
   const rawPhone = inquiry.phone || ''
   const whatsappNumber = rawPhone.replace(/\D/g, '')
@@ -240,6 +246,7 @@ export function createInquiryEmail(inquiry, config) {
   return {
     from: config.resendFromEmail,
     to: [config.inquiryToEmail],
+    ...(isConsultation ? { cc: CONSULTATION_NOTIFICATION_RECIPIENTS } : {}),
     reply_to: inquiry.email,
     subject,
     html,

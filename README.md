@@ -11,7 +11,7 @@ This Node.js API stores visitor-submitted testimonials in PostgreSQL. New entrie
 ## Local setup
 
 1. Copy `.env.example` to `.env` and set `DATABASE_URL`, `FRONTEND_ORIGIN`, and a random `SESSION_SECRET` of at least 32 characters.
-2. To receive website inquiries by email, set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to a sender address verified with Resend. The default destination is `info@nexustrioconsultancy.co.ke`; override it with `INQUIRY_TO_EMAIL` if needed. Inquiry emails include call and WhatsApp buttons for the enquirer when their submitted phone number includes a country code.
+2. To receive website inquiries by email, set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to a sender address verified with Resend. The default destination is `info@nexustrioconsultancy.co.ke`; override it with `INQUIRY_TO_EMAIL` if needed. Consultation requests also copy `muasanicholas@nexustrioconsulting.co.ke` and `jacobkioko@nexustrioconsulting.co.ke`; other inquiry types continue to go only to the configured destination. Inquiry emails include call and WhatsApp buttons for the enquirer when their submitted phone number includes a country code.
 3. Generate a password hash for each moderator in an interactive terminal:
 
    ```powershell
