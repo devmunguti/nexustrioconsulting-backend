@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { createAcknowledgmentEmail, createInquiryEmail, sendAcknowledgmentEmail, sendInquiryEmail, validateInquiry } from '../src/inquiries.js'
 
 const config = {
-  inquiryToEmail: 'info@nexustrioconsultancy.co.ke',
+  inquiryToEmail: 'hello@nexustrioconsulting.co.ke',
   resendApiKey: 're_test_secret',
   resendFromEmail: 'Nexus Trio Website <website@example.com>',
 }
@@ -141,8 +141,8 @@ test('consultation bookings copy both team members while preserving the main inb
 
   assert.deepEqual(emailPayload.to, [config.inquiryToEmail])
   assert.deepEqual(emailPayload.cc, [
-    'muasanicholas@nexustrioconsulting.co.ke',
-    'jacobkioko@nexustrioconsulting.co.ke',
+    'nicholas@nexustrioconsulting.co.ke',
+    'jacob@nexustrioconsulting.co.ke',
   ])
 })
 

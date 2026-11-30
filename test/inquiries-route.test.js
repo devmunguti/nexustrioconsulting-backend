@@ -12,7 +12,7 @@ test('inquiry endpoint returns a setup error instead of claiming an email was se
       adminUsers: [],
       databaseUrl: 'postgres://test:test@127.0.0.1:6543/test',
       frontendOrigin: origin,
-      inquiryToEmail: 'info@nexustrioconsultancy.co.ke',
+      inquiryToEmail: 'hello@nexustrioconsulting.co.ke',
       isProduction: false,
       port: 3001,
       resendApiKey: null,
@@ -56,7 +56,7 @@ test('inquiry endpoint confirms success only after Resend accepts the message', 
       businessPhone: null,
       databaseUrl: 'postgres://test:test@127.0.0.1:6543/test',
       frontendOrigin: origin,
-      inquiryToEmail: 'info@nexustrioconsultancy.co.ke',
+      inquiryToEmail: 'hello@nexustrioconsulting.co.ke',
       isProduction: false,
       port: 3001,
       resendApiKey: 're_test_secret',
@@ -89,11 +89,11 @@ test('inquiry endpoint confirms success only after Resend accepts the message', 
 
     assert.equal(response.status, 202)
     assert.match((await response.json()).message, /has been sent/)
-    const inquiryEmail = sentEmails.find((e) => e.to[0] === 'info@nexustrioconsultancy.co.ke')
+    const inquiryEmail = sentEmails.find((e) => e.to[0] === 'hello@nexustrioconsulting.co.ke')
     const ackEmail = sentEmails.find((e) => e.to[0] === 'amina@example.com')
     assert.ok(inquiryEmail, 'Team notification email was sent')
     assert.ok(ackEmail, 'Client confirmation email was sent')
-    assert.equal(inquiryEmail.to[0], 'info@nexustrioconsultancy.co.ke')
+    assert.equal(inquiryEmail.to[0], 'hello@nexustrioconsulting.co.ke')
     assert.equal(inquiryEmail.reply_to, 'amina@example.com')
     assert.match(inquiryEmail.subject, /VAT returns and refunds/)
     assert.match(inquiryEmail.html, /Reply by email/)

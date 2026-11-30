@@ -156,10 +156,10 @@ export default function NexusTrioInquiryEmail({ inquiry = {} }) {
             <Text style={footerMeta}>
               Nairobi, Kenya &bull;{' '}
               <Link
-                href="mailto:info@nexustrioconsultancy.co.ke"
+                href="mailto:hello@nexustrioconsulting.co.ke"
                 style={footerLink}
               >
-                nexustrioconsultancy.co.ke
+                hello@nexustrioconsulting.co.ke
               </Link>
             </Text>
             <Text style={disclaimer}>

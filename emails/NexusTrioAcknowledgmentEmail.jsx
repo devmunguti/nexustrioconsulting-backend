@@ -36,7 +36,7 @@ export default function NexusTrioAcknowledgmentEmail({ inquiry = {} }) {
   } = inquiry;
 
   const websiteUrl = 'https://nexustrioconsultancy.co.ke';
-  const supportEmail = 'nexustrioconsultancy@gmail.com';
+  const supportEmail = 'hello@nexustrioconsulting.co.ke';
 
   const fields = [
     ['Service Requested', service],

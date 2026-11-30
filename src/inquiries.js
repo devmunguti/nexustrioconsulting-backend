@@ -9,8 +9,8 @@ const ASSETS_DIR = path.resolve(__dirname, '../assets')
 const EMAIL_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/
 const INQUIRY_TYPES = new Set(['homepage', 'contact', 'services', 'consultation', 'quick-enquiry'])
 const CONSULTATION_NOTIFICATION_RECIPIENTS = [
-  'muasanicholas@nexustrioconsulting.co.ke',
-  'jacobkioko@nexustrioconsulting.co.ke',
+  'nicholas@nexustrioconsulting.co.ke',
+  'jacob@nexustrioconsulting.co.ke',
 ]
 
 function loadAssetBase64(filename) {
@@ -231,7 +231,7 @@ export function createInquiryEmail(inquiry, config) {
       <img src="cid:nexus-logo" alt="Nexus Trio Consulting" width="200" style="display:block;margin:0 auto 14px;max-width:200px;height:auto">
       <div style="font-size:12px;font-weight:600;color:#123b62;margin-bottom:4px">Financial, Tax &amp; Management Advisory Excellence</div>
       <div style="font-size:12px;color:#64748b;margin-bottom:12px">
-        Nairobi, Kenya &bull; <a href="mailto:info@nexustrioconsultancy.co.ke" style="color:#123b62;text-decoration:underline">info@nexustrioconsultancy.co.ke</a>
+        Nairobi, Kenya &bull; <a href="mailto:hello@nexustrioconsulting.co.ke" style="color:#123b62;text-decoration:underline">hello@nexustrioconsulting.co.ke</a>
       </div>
       <p style="font-size:11px;color:#94a3b8;line-height:16px;margin:0">
         This notification was generated automatically from the website contact and booking system. Please handle client data in accordance with data privacy regulations.
@@ -261,7 +261,7 @@ export function createInquiryEmail(inquiry, config) {
 export function createAcknowledgmentEmail(inquiry, config) {
   const subject = `We have received your enquiry: ${inquiry.service} - Nexus Trio Consulting`.replace(/[\r\n]/g, ' ')
   const clientName = inquiry.name || 'Valued Client'
-  const supportEmail = 'nexustrioconsultancy@gmail.com'
+  const supportEmail = 'hello@nexustrioconsulting.co.ke'
   const websiteUrl = config.frontendOrigin || 'https://nexustrioconsultancy.co.ke'
 
   const fields = [

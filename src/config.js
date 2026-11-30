@@ -54,7 +54,7 @@ export function loadConfig(environment = process.env) {
     throw new Error('SESSION_SECRET must be at least 32 characters long.')
   }
 
-  const inquiryToEmail = environment.INQUIRY_TO_EMAIL?.trim() || 'info@nexustrioconsultancy.co.ke'
+  const inquiryToEmail = environment.INQUIRY_TO_EMAIL?.trim() || 'hello@nexustrioconsulting.co.ke'
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(inquiryToEmail)) {
     throw new Error('INQUIRY_TO_EMAIL must be a valid email address.')
   }
