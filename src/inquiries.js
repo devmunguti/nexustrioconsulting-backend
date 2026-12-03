@@ -262,7 +262,7 @@ export function createAcknowledgmentEmail(inquiry, config) {
   const subject = `We have received your enquiry: ${inquiry.service} - Nexus Trio Consulting`.replace(/[\r\n]/g, ' ')
   const clientName = inquiry.name || 'Valued Client'
   const supportEmail = 'hello@nexustrioconsulting.co.ke'
-  const websiteUrl = config.frontendOrigin || 'https://nexustrioconsultancy.co.ke'
+  const websiteUrl = config.frontendOrigin || 'https://nexustrioconsulting.co.ke'
 
   const fields = [
     ['Service Requested', inquiry.service],
