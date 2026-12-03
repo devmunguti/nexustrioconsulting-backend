@@ -29,7 +29,7 @@ This Node.js API stores visitor-submitted testimonials in PostgreSQL. New entrie
 
 5. Run checks with `npm test`.
 
-The API listens on port `3001` by default. `GET /healthz` checks database connectivity. The frontend defaults `VITE_API_URL` to `http://localhost:3001` for local development; set it to the deployed API origin when the API and website are hosted separately.
+The API listens on port `3001` by default. `GET /` returns API service information, and `GET /healthz` checks database connectivity. The frontend defaults `VITE_API_URL` to `http://localhost:3001` for local development; set it to the deployed API origin when the API and website are hosted separately.
 
 `POST /api/inquiries` emails submitted contact, service, and consultation requests through Resend; inquiry bodies are not stored in PostgreSQL. If Resend or its verified sender is not configured, the endpoint responds with a setup error rather than reporting a successful submission. Do not commit `.env` or share the Resend API key in frontend code.
 

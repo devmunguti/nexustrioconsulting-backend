@@ -3,6 +3,39 @@ import assert from 'node:assert/strict'
 import { Pool } from 'pg'
 import { createApp } from '../src/app.js'
 
+test('root endpoint identifies the API and links to its health check', async () => {
+  const pool = new Pool({ connectionString: 'postgres://test:test@127.0.0.1:6543/test' })
+  const app = createApp({
+    pool,
+    config: {
+      adminUsers: [],
+      databaseUrl: 'postgres://test:test@127.0.0.1:6543/test',
+      frontendOrigin: 'http://localhost:5173',
+      isProduction: false,
+      port: 3001,
+      sessionSecret: 'test-secret-with-more-than-thirty-two-characters',
+    },
+  })
+  const server = app.listen(0, '127.0.0.1')
+
+  try {
+    await new Promise((resolve) => server.once('listening', resolve))
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/`)
+
+    assert.equal(response.status, 200)
+    assert.deepEqual(await response.json(), {
+      service: 'Nexus Trio Consulting API',
+      status: 'running',
+      healthCheck: '/healthz',
+    })
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()))
+    })
+    await pool.end()
+  }
+})
+
 test('inquiry endpoint returns a setup error instead of claiming an email was sent', async () => {
   const origin = 'http://localhost:5173'
   const pool = new Pool({ connectionString: 'postgres://test:test@127.0.0.1:6543/test' })

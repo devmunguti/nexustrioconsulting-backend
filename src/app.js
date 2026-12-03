@@ -86,6 +86,14 @@ export function createApp({ pool, config }) {
     },
   }))
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'Nexus Trio Consulting API',
+      status: 'running',
+      healthCheck: '/healthz',
+    })
+  })
+
   app.get('/healthz', asyncRoute(async (_req, res) => {
     await pool.query('SELECT 1')
     res.json({ status: 'ok' })
